@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1ectlfe" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="64d4476" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1ectlfe" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.51.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
   <bpmn:collaboration id="RestaurantProcess">
     <bpmn:documentation>{"restaurant":
 {	"menuItemCost": 10.3,
@@ -40,30 +40,154 @@
     <bpmn:laneSet id="LaneSet_12ne97h">
       <bpmn:lane id="restaurantInstance" name="Restaurant Instance">
         <bpmn:extensionElements />
-        <bpmn:flowNodeRef>openRestaurant</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>allTablesDeleted</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_0slfwp1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1h3r0y2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0owip5z</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>allTablesDeleted</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Gateway_0rdgu2o</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>restaurantDeleted</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>returnMenuItemList</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_1h3r0y2</bpmn:flowNodeRef>
-        <bpmn:flowNodeRef>Gateway_0owip5z</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>deleteRestaurant</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>Event_08tk3j4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>displayCloseRestaurantScreen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0jkau9r</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_05zj7s1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>enterRestaurantName</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>createRestaurant</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>maintainRestaurant</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>deleteMenuItems</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>deleteAllTables</bpmn:flowNodeRef>
         <bpmn:flowNodeRef>closingTime</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1qm3mov</bpmn:flowNodeRef>
       </bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="openRestaurant" name="openRestaurant">
+    <bpmn:parallelGateway id="Gateway_0slfwp1">
+      <bpmn:incoming>Flow_1apm5ay</bpmn:incoming>
+      <bpmn:outgoing>Flow_0x8br4e</bpmn:outgoing>
+      <bpmn:outgoing>Flow_10cup2o</bpmn:outgoing>
+      <bpmn:outgoing>Flow_17m885i</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:eventBasedGateway id="Gateway_1h3r0y2">
+      <bpmn:incoming>Flow_0a69bi6</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fq0crq</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0uett9b</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:exclusiveGateway id="Gateway_0owip5z">
+      <bpmn:incoming>Flow_10cup2o</bpmn:incoming>
+      <bpmn:incoming>Flow_1ya6rzj</bpmn:incoming>
+      <bpmn:outgoing>Flow_0a69bi6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="allTablesDeleted" name="All Tables Deleted" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="_allTablesDeleted" target="messageName" />
+          <zeebe:input source="=restaurantId" target="correlationKey" />
+          <zeebe:input source="publish" target="correlationType.type" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0rsq1mo</bpmn:incoming>
+      <bpmn:outgoing>Flow_0xw3267</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="Gateway_0rdgu2o">
+      <bpmn:incoming>Flow_0xw3267</bpmn:incoming>
+      <bpmn:incoming>Flow_0l8iiam</bpmn:incoming>
+      <bpmn:outgoing>Flow_1nd0glg</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="restaurantDeleted" name="Restaurant Deleted">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1nd0glg</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sendTask id="returnMenuItemList" name="Return Menu Item List" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="_returnMenuItemList" target="messageName" />
+          <zeebe:input source="=customerId" target="correlationKey" />
+          <zeebe:input source="={&#34;menuItemList&#34;:menuItemList}" target="variables" />
+          <zeebe:input source="publish" target="correlationType.type" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1dp5fzp</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ya6rzj</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="deleteRestaurant" name="deleteRestaurant">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0uett9b</bpmn:incoming>
+      <bpmn:outgoing>Flow_0l8iiam</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0kwvxz5" messageRef="Message_3r51p85" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="Event_08tk3j4" name="Get Menu Item List">
       <bpmn:extensionElements>
         <zeebe:ioMapping>
+          <zeebe:output source="=customerId" target="customerId" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0fq0crq</bpmn:incoming>
+      <bpmn:outgoing>Flow_1dp5fzp</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_15511hi" messageRef="Message_0csbrjs" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="displayCloseRestaurantScreen" name="Display Close Restaurant Screen">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="closeRestaurant" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_17m885i</bpmn:incoming>
+      <bpmn:outgoing>Flow_13dum5d</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Gateway_0jkau9r">
+      <bpmn:incoming>Flow_0786blo</bpmn:incoming>
+      <bpmn:incoming>Flow_1hth09g</bpmn:incoming>
+      <bpmn:outgoing>Flow_18zuznl</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sendTask id="Activity_05zj7s1" name="Generate Closing Time" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="_closingTime" target="messageName" />
+          <zeebe:input source="=restaurantId" target="correlationKey" />
+          <zeebe:input source="publish" target="correlationType.type" />
+        </zeebe:ioMapping>
+        <zeebe:taskHeaders>
+          <zeebe:header key="elementTemplateVersion" value="1" />
+          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+          <zeebe:header key="retryBackoff" value="PT30S" />
+        </zeebe:taskHeaders>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_13dum5d</bpmn:incoming>
+      <bpmn:outgoing>Flow_1hth09g</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="enterRestaurantName" name="Enter Restaurant Name">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="OpenRestaurant" />
+        <zeebe:ioMapping>
           <zeebe:output source="=restaurantId" target="restaurantId" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1nq9bk7</bpmn:incoming>
+      <bpmn:outgoing>Flow_18iv46c</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:startEvent id="createRestaurant" name="createRestaurant">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping>
+          <zeebe:output source="=&#34;&#34;" target="restaurantId" />
           <zeebe:output source="=[]" target="tableList" />
           <zeebe:output source="=[]" target="menuItemList" />
-          <zeebe:output source="=&#34;&#34;" target="tableLocation" />
-          <zeebe:output source="=0" target="tableSeating" />
           <zeebe:output source="=false" target="tableUpdate" />
           <zeebe:output source="=&#34;&#34;" target="menuItemName" />
           <zeebe:output source="=0" target="menuItemCost" />
@@ -73,29 +197,11 @@
         </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1nq9bk7</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_16jmatj" messageRef="Message_2nmjfkr" />
     </bpmn:startEvent>
     <bpmn:subProcess id="maintainRestaurant" name="Maintain Restaurant">
       <bpmn:extensionElements />
       <bpmn:incoming>Flow_0x8br4e</bpmn:incoming>
-      <bpmn:sendTask id="createMenuItem" name="Create Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
-        <bpmn:extensionElements>
-          <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
-          <zeebe:ioMapping>
-            <zeebe:input source="_createMenuItem" target="messageName" />
-            <zeebe:input source="={&#34;name&#34;:menuItemName, &#34;description&#34;:menuItemDescription, &#34;cost&#34;:menuItemCost, &#34;category&#34;:menuItemCategory}" target="variables" />
-            <zeebe:input source="publish" target="correlationType.type" />
-          </zeebe:ioMapping>
-          <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
-            <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
-          </zeebe:taskHeaders>
-        </bpmn:extensionElements>
-        <bpmn:incoming>Flow_12z7sqr</bpmn:incoming>
-        <bpmn:outgoing>Flow_1kbrunt</bpmn:outgoing>
-      </bpmn:sendTask>
-      <bpmn:sendTask id="deleteMenuItem" name="Delete Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="deleteMenuItem" name="Delete Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -104,16 +210,16 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1g9w2w4</bpmn:incoming>
         <bpmn:outgoing>Flow_1vs4aof</bpmn:outgoing>
       </bpmn:sendTask>
       <bpmn:parallelGateway id="Gateway_18l2yqm">
-        <bpmn:incoming>Flow_0r4jxvh</bpmn:incoming>
+        <bpmn:incoming>Flow_07qn6ob</bpmn:incoming>
         <bpmn:outgoing>Flow_0zpolgk</bpmn:outgoing>
         <bpmn:outgoing>Flow_14gvv2n</bpmn:outgoing>
         <bpmn:outgoing>Flow_18qt4hd</bpmn:outgoing>
@@ -136,7 +242,7 @@
         <bpmn:extensionElements />
         <bpmn:outgoing>Flow_07qn6ob</bpmn:outgoing>
       </bpmn:startEvent>
-      <bpmn:sendTask id="deleteTable" name="Delete Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="deleteTable" name="Delete Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -145,30 +251,13 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1g9w2w2</bpmn:incoming>
         <bpmn:outgoing>Flow_0sx8kzs</bpmn:outgoing>
-      </bpmn:sendTask>
-      <bpmn:sendTask id="createTable" name="Create Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
-        <bpmn:extensionElements>
-          <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
-          <zeebe:ioMapping>
-            <zeebe:input source="_createTable" target="messageName" />
-            <zeebe:input source="={&#34;tableLocation&#34;:tableLocation, &#34;seatingAvailable&#34;:tableSeating,&#10;&#34;restaurantId&#34;:restaurantId}" target="variables" />
-            <zeebe:input source="publish" target="correlationType.type" />
-          </zeebe:ioMapping>
-          <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
-            <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
-          </zeebe:taskHeaders>
-        </bpmn:extensionElements>
-        <bpmn:incoming>Flow_0qebzub</bpmn:incoming>
-        <bpmn:outgoing>Flow_1hcphhz</bpmn:outgoing>
       </bpmn:sendTask>
       <bpmn:sequenceFlow id="Flow_0jsku5b" sourceRef="Gateway_1f07slc" targetRef="createAndDeleteTables" />
       <bpmn:sequenceFlow id="Flow_1g9w2w2" name="delete" sourceRef="createOrDeleteTable" targetRef="deleteTable">
@@ -180,17 +269,14 @@
       <bpmn:sequenceFlow id="Flow_1g9w2w3" name="create" sourceRef="createOrDeleteMenuItem" targetRef="Gateway_0dj4kts">
         <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=menuUpdate="add" and not(list contains(menuItemList, menuItemName))</bpmn:conditionExpression>
       </bpmn:sequenceFlow>
-      <bpmn:sequenceFlow id="Flow_1kbrunt" sourceRef="createMenuItem" targetRef="updateListOfMenuItems" />
       <bpmn:sequenceFlow id="Flow_1g9w2w4" name="delete" sourceRef="createOrDeleteMenuItem" targetRef="deleteMenuItem">
         <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=menuUpdate="remove" and list contains(menuItemList, menuItemName)</bpmn:conditionExpression>
       </bpmn:sequenceFlow>
       <bpmn:sequenceFlow id="Flow_1vs4aof" sourceRef="deleteMenuItem" targetRef="removeFromListOfMenuItems" />
-      <bpmn:sequenceFlow id="Flow_16a3hrh" sourceRef="createDefaultMenuItem" targetRef="addToMenuItemList" />
       <bpmn:sequenceFlow id="Flow_0zpolgk" sourceRef="Gateway_18l2yqm" targetRef="Gateway_1f07slc" />
       <bpmn:sequenceFlow id="Flow_14gvv2n" sourceRef="Gateway_18l2yqm" targetRef="Gateway_1acbmu0" />
       <bpmn:sequenceFlow id="Flow_1bnvfkr" sourceRef="Gateway_1acbmu0" targetRef="createAndDeleteMenuItems" />
       <bpmn:sequenceFlow id="Flow_0sx8kzs" sourceRef="deleteTable" targetRef="removeFromListOfTables" />
-      <bpmn:sequenceFlow id="Flow_1hcphhz" sourceRef="createTable" targetRef="updateListOfTables" />
       <bpmn:exclusiveGateway id="createOrDeleteTable" name="Update Or Delete?" default="Flow_1lry2gj">
         <bpmn:incoming>Flow_0hm961y</bpmn:incoming>
         <bpmn:outgoing>Flow_1g9w2w2</bpmn:outgoing>
@@ -212,7 +298,7 @@
       <bpmn:sequenceFlow id="Flow_1w7tv0l" name="replace" sourceRef="createOrDeleteTable" targetRef="replaceTable">
         <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=tableUpdate="add" and list contains(tableList, tableLocation)</bpmn:conditionExpression>
       </bpmn:sequenceFlow>
-      <bpmn:sendTask id="replaceTable" name="Delete Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="replaceTable" name="Delete Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -221,9 +307,9 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1w7tv0l</bpmn:incoming>
@@ -246,7 +332,7 @@
       </bpmn:exclusiveGateway>
       <bpmn:sequenceFlow id="Flow_1h9l8a2" sourceRef="replaceMenuItem" targetRef="replaceInListOfMenuItems" />
       <bpmn:sequenceFlow id="Flow_12z7sqr" sourceRef="Gateway_0dj4kts" targetRef="createMenuItem" />
-      <bpmn:sendTask id="replaceMenuItem" name="Delete Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="replaceMenuItem" name="Delete Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -255,9 +341,9 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_15jukm2</bpmn:incoming>
@@ -339,37 +425,8 @@
         <bpmn:incoming>Flow_09f8c1b</bpmn:incoming>
       </bpmn:endEvent>
       <bpmn:sequenceFlow id="Flow_09f8c1b" sourceRef="_closingTime" targetRef="endMaintainRestaurant" />
-      <bpmn:sequenceFlow id="Flow_07qn6ob" sourceRef="maintainRestaurantStart" targetRef="createDefaultMenuItem" />
-      <bpmn:sendTask id="createDefaultMenuItem" name="Create Default Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
-        <bpmn:extensionElements>
-          <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
-          <zeebe:ioMapping>
-            <zeebe:input source="_createMenuItem" target="messageName" />
-            <zeebe:input source="={&#34;name&#34;:&#34;Soup of the Day&#34;, &#34;description&#34;:&#34;The default menu item&#34;, &#34;cost&#34;:2.50, &#34;category&#34;:&#34;starter&#34;}" target="variables" />
-            <zeebe:input source="publish" target="correlationType.type" />
-          </zeebe:ioMapping>
-          <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
-            <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
-          </zeebe:taskHeaders>
-        </bpmn:extensionElements>
-        <bpmn:incoming>Flow_07qn6ob</bpmn:incoming>
-        <bpmn:outgoing>Flow_16a3hrh</bpmn:outgoing>
-      </bpmn:sendTask>
-      <bpmn:sequenceFlow id="Flow_0r4jxvh" sourceRef="addToMenuItemList" targetRef="Gateway_18l2yqm" />
-      <bpmn:scriptTask id="addToMenuItemList" name="Add To Menu Item List">
-        <bpmn:extensionElements>
-          <zeebe:script expression="=append(menuItemList, &#34;Soup of the Day&#34;)" resultVariable="menuItemList" />
-          <zeebe:ioMapping>
-            <zeebe:input source="=menuItemList" target="menuItemList" />
-            <zeebe:output source="=menuItemList" target="menuItemList" />
-          </zeebe:ioMapping>
-        </bpmn:extensionElements>
-        <bpmn:incoming>Flow_16a3hrh</bpmn:incoming>
-        <bpmn:outgoing>Flow_0r4jxvh</bpmn:outgoing>
-      </bpmn:scriptTask>
-      <bpmn:sendTask id="createAndDeleteTables" name="Create and Delete Tables" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sequenceFlow id="Flow_07qn6ob" sourceRef="maintainRestaurantStart" targetRef="Gateway_18l2yqm" />
+      <bpmn:sendTask id="createAndDeleteTables" name="Create and Delete Tables" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:documentation>This is a temporary screen to be replaced.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:ioMapping>
@@ -379,15 +436,15 @@
           </zeebe:ioMapping>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_0jsku5b</bpmn:incoming>
         <bpmn:outgoing>Flow_00vguto</bpmn:outgoing>
       </bpmn:sendTask>
-      <bpmn:sendTask id="createAndDeleteMenuItems" name="Create And Delete Menu Items" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="createAndDeleteMenuItems" name="Create And Delete Menu Items" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:documentation>This is a temporary UI to be replaced.</bpmn:documentation>
         <bpmn:extensionElements>
           <zeebe:ioMapping>
@@ -397,9 +454,9 @@
           </zeebe:ioMapping>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1bnvfkr</bpmn:incoming>
@@ -433,6 +490,42 @@
         <bpmn:outgoing>Flow_1cgxoeg</bpmn:outgoing>
         <bpmn:messageEventDefinition id="MessageEventDefinition_0g7l63q" messageRef="Message_0e2miul" />
       </bpmn:intermediateCatchEvent>
+      <bpmn:sendTask id="createMenuItem" name="Create Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+          <zeebe:ioMapping>
+            <zeebe:input source="_createMenuItem" target="messageName" />
+            <zeebe:input source="={&#34;name&#34;:menuItemName, &#34;description&#34;:menuItemDescription, &#34;cost&#34;:menuItemCost, &#34;category&#34;:menuItemCategory}" target="variables" />
+            <zeebe:input source="publish" target="correlationType.type" />
+          </zeebe:ioMapping>
+          <zeebe:taskHeaders>
+            <zeebe:header key="elementTemplateVersion" value="1" />
+            <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
+          </zeebe:taskHeaders>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_12z7sqr</bpmn:incoming>
+        <bpmn:outgoing>Flow_1kbrunt</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:sequenceFlow id="Flow_1kbrunt" sourceRef="createMenuItem" targetRef="updateListOfMenuItems" />
+      <bpmn:sendTask id="createTable" name="Create Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
+          <zeebe:ioMapping>
+            <zeebe:input source="_createTable" target="messageName" />
+            <zeebe:input source="={&#34;tableLocation&#34;:tableLocation, &#34;seatingAvailable&#34;:tableSeating,&#10;&#34;restaurantId&#34;:restaurantId}" target="variables" />
+            <zeebe:input source="publish" target="correlationType.type" />
+          </zeebe:ioMapping>
+          <zeebe:taskHeaders>
+            <zeebe:header key="elementTemplateVersion" value="1" />
+            <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
+          </zeebe:taskHeaders>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0qebzub</bpmn:incoming>
+        <bpmn:outgoing>Flow_1hcphhz</bpmn:outgoing>
+      </bpmn:sendTask>
+      <bpmn:sequenceFlow id="Flow_1hcphhz" sourceRef="createTable" targetRef="updateListOfTables" />
     </bpmn:subProcess>
     <bpmn:subProcess id="deleteMenuItems" name="Delete Menu Items">
       <bpmn:documentation>Delete every instance of Menu Item</bpmn:documentation>
@@ -478,7 +571,7 @@
         <bpmn:incoming>Flow_1mbl489</bpmn:incoming>
       </bpmn:endEvent>
       <bpmn:sequenceFlow id="Flow_1mbl489" name="no" sourceRef="moretoDelete" targetRef="endDeletingMenuItems" />
-      <bpmn:sendTask id="deleteMenuItemss" name="Delete Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="deleteMenuItemss" name="Delete Menu Item" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -487,9 +580,9 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_0pab2rt</bpmn:incoming>
@@ -497,78 +590,9 @@
       </bpmn:sendTask>
       <bpmn:sequenceFlow id="Flow_0w8s8fb" sourceRef="forEachMenuItem" targetRef="moretoDelete" />
     </bpmn:subProcess>
-    <bpmn:sendTask id="allTablesDeleted" name="All Tables Deleted" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
-      <bpmn:extensionElements>
-        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
-        <zeebe:ioMapping>
-          <zeebe:input source="_allTablesDeleted" target="messageName" />
-          <zeebe:input source="=restaurantId" target="correlationKey" />
-          <zeebe:input source="publish" target="correlationType.type" />
-        </zeebe:ioMapping>
-        <zeebe:taskHeaders>
-          <zeebe:header key="elementTemplateVersion" value="0" />
-          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-          <zeebe:header key="retryBackoff" value="PT0S" />
-        </zeebe:taskHeaders>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_0rsq1mo</bpmn:incoming>
-      <bpmn:outgoing>Flow_0xw3267</bpmn:outgoing>
-    </bpmn:sendTask>
-    <bpmn:parallelGateway id="Gateway_0slfwp1">
-      <bpmn:incoming>Flow_1nq9bk7</bpmn:incoming>
-      <bpmn:outgoing>Flow_0x8br4e</bpmn:outgoing>
-      <bpmn:outgoing>Flow_10cup2o</bpmn:outgoing>
-    </bpmn:parallelGateway>
-    <bpmn:exclusiveGateway id="Gateway_0rdgu2o">
-      <bpmn:incoming>Flow_0xw3267</bpmn:incoming>
-      <bpmn:incoming>Flow_0l8iiam</bpmn:incoming>
-      <bpmn:outgoing>Flow_1nd0glg</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:endEvent id="restaurantDeleted" name="Restaurant Deleted">
-      <bpmn:extensionElements>
-        <zeebe:ioMapping />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1nd0glg</bpmn:incoming>
-    </bpmn:endEvent>
-    <bpmn:sendTask id="returnMenuItemList" name="Return Menu Item List" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
-      <bpmn:extensionElements>
-        <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
-        <zeebe:ioMapping>
-          <zeebe:input source="_returnMenuItemList" target="messageName" />
-          <zeebe:input source="=customerId" target="correlationKey" />
-          <zeebe:input source="={&#34;menuItemList&#34;:menuItemList}" target="variables" />
-          <zeebe:input source="publish" target="correlationType.type" />
-        </zeebe:ioMapping>
-        <zeebe:taskHeaders>
-          <zeebe:header key="elementTemplateVersion" value="0" />
-          <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-          <zeebe:header key="retryBackoff" value="PT0S" />
-        </zeebe:taskHeaders>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_1dp5fzp</bpmn:incoming>
-      <bpmn:outgoing>Flow_1ya6rzj</bpmn:outgoing>
-    </bpmn:sendTask>
-    <bpmn:eventBasedGateway id="Gateway_1h3r0y2">
-      <bpmn:incoming>Flow_0a69bi6</bpmn:incoming>
-      <bpmn:outgoing>Flow_0fq0crq</bpmn:outgoing>
-      <bpmn:outgoing>Flow_0uett9b</bpmn:outgoing>
-    </bpmn:eventBasedGateway>
-    <bpmn:exclusiveGateway id="Gateway_0owip5z">
-      <bpmn:incoming>Flow_10cup2o</bpmn:incoming>
-      <bpmn:incoming>Flow_1ya6rzj</bpmn:incoming>
-      <bpmn:outgoing>Flow_0a69bi6</bpmn:outgoing>
-    </bpmn:exclusiveGateway>
-    <bpmn:intermediateCatchEvent id="deleteRestaurant" name="deleteRestaurant">
-      <bpmn:extensionElements>
-        <zeebe:ioMapping />
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_0uett9b</bpmn:incoming>
-      <bpmn:outgoing>Flow_0l8iiam</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_0kwvxz5" messageRef="Message_3r51p85" />
-    </bpmn:intermediateCatchEvent>
     <bpmn:subProcess id="deleteAllTables" name="Delete All Tables">
       <bpmn:documentation>If all table instances deleted  then exit to cleanup restaurant.</bpmn:documentation>
-      <bpmn:incoming>Flow_0786blo</bpmn:incoming>
+      <bpmn:incoming>Flow_18zuznl</bpmn:incoming>
       <bpmn:outgoing>Flow_1j4m27c</bpmn:outgoing>
       <bpmn:startEvent id="startDeletingTables" name="Start Deleting Tables">
         <bpmn:documentation>availableTables comes from closingTime event.</bpmn:documentation>
@@ -587,7 +611,7 @@
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_15pegnb</bpmn:incoming>
       </bpmn:endEvent>
-      <bpmn:sendTask id="deleteavailableTable" name="Delete Available Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="deleteavailableTable" name="Delete Available Table" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -596,11 +620,11 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
             <zeebe:header key="resultVariable" value="tableList" />
             <zeebe:header key="resultExpression" value="=tableList[item!=tableLocation]" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1pte2sm</bpmn:incoming>
@@ -656,7 +680,7 @@
         <bpmn:documentation>Should be [] (count(availableTables)=0), but for some reason is null.</bpmn:documentation>
         <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=count(availableTables)=0</bpmn:conditionExpression>
       </bpmn:sequenceFlow>
-      <bpmn:sendTask id="deleteAvailableTables" name="Delete Available Tables" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
+      <bpmn:sendTask id="deleteAvailableTables" name="Delete Available Tables" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="1" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
         <bpmn:extensionElements>
           <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
           <zeebe:ioMapping>
@@ -665,9 +689,9 @@
             <zeebe:input source="publish" target="correlationType.type" />
           </zeebe:ioMapping>
           <zeebe:taskHeaders>
-            <zeebe:header key="elementTemplateVersion" value="0" />
+            <zeebe:header key="elementTemplateVersion" value="1" />
             <zeebe:header key="elementTemplateId" value="io.camunda.connectors.message.v1" />
-            <zeebe:header key="retryBackoff" value="PT0S" />
+            <zeebe:header key="retryBackoff" value="PT30S" />
           </zeebe:taskHeaders>
         </bpmn:extensionElements>
         <bpmn:incoming>Flow_1ujsq79</bpmn:incoming>
@@ -728,16 +752,6 @@
       <bpmn:sequenceFlow id="Flow_1hq6oc8" sourceRef="Activity_1j4ciba" targetRef="Gateway_0ghic0y" />
       <bpmn:sequenceFlow id="Flow_0c1n5oh" sourceRef="deleteavailableTable" targetRef="Activity_1j4ciba" />
     </bpmn:subProcess>
-    <bpmn:intermediateCatchEvent id="Event_08tk3j4" name="Get Menu Item List">
-      <bpmn:extensionElements>
-        <zeebe:ioMapping>
-          <zeebe:output source="=customerId" target="customerId" />
-        </zeebe:ioMapping>
-      </bpmn:extensionElements>
-      <bpmn:incoming>Flow_0fq0crq</bpmn:incoming>
-      <bpmn:outgoing>Flow_1dp5fzp</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_15511hi" messageRef="Message_0csbrjs" />
-    </bpmn:intermediateCatchEvent>
     <bpmn:boundaryEvent id="closingTime" name="closingTime" attachedToRef="maintainRestaurant">
       <bpmn:extensionElements>
         <zeebe:ioMapping>
@@ -747,20 +761,37 @@
       <bpmn:outgoing>Flow_0786blo</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_03n886n" messageRef="Message_3gr24pb" />
     </bpmn:boundaryEvent>
-    <bpmn:sequenceFlow id="Flow_1nq9bk7" sourceRef="openRestaurant" targetRef="Gateway_0slfwp1" />
+    <bpmn:sequenceFlow id="Flow_1apm5ay" sourceRef="Activity_1qm3mov" targetRef="Gateway_0slfwp1" />
     <bpmn:sequenceFlow id="Flow_0x8br4e" sourceRef="Gateway_0slfwp1" targetRef="maintainRestaurant" />
-    <bpmn:sequenceFlow id="Flow_1j4m27c" name="allTablesDeleted" sourceRef="deleteAllTables" targetRef="deleteMenuItems" />
-    <bpmn:sequenceFlow id="Flow_0rsq1mo" sourceRef="deleteMenuItems" targetRef="allTablesDeleted" />
-    <bpmn:sequenceFlow id="Flow_0xw3267" sourceRef="allTablesDeleted" targetRef="Gateway_0rdgu2o" />
     <bpmn:sequenceFlow id="Flow_10cup2o" sourceRef="Gateway_0slfwp1" targetRef="Gateway_0owip5z" />
-    <bpmn:sequenceFlow id="Flow_0l8iiam" sourceRef="deleteRestaurant" targetRef="Gateway_0rdgu2o" />
-    <bpmn:sequenceFlow id="Flow_1nd0glg" sourceRef="Gateway_0rdgu2o" targetRef="restaurantDeleted" />
-    <bpmn:sequenceFlow id="Flow_1dp5fzp" sourceRef="Event_08tk3j4" targetRef="returnMenuItemList" />
-    <bpmn:sequenceFlow id="Flow_1ya6rzj" sourceRef="returnMenuItemList" targetRef="Gateway_0owip5z" />
+    <bpmn:sequenceFlow id="Flow_17m885i" sourceRef="Gateway_0slfwp1" targetRef="displayCloseRestaurantScreen" />
     <bpmn:sequenceFlow id="Flow_0a69bi6" sourceRef="Gateway_0owip5z" targetRef="Gateway_1h3r0y2" />
     <bpmn:sequenceFlow id="Flow_0uett9b" sourceRef="Gateway_1h3r0y2" targetRef="deleteRestaurant" />
     <bpmn:sequenceFlow id="Flow_0fq0crq" sourceRef="Gateway_1h3r0y2" targetRef="Event_08tk3j4" />
-    <bpmn:sequenceFlow id="Flow_0786blo" sourceRef="closingTime" targetRef="deleteAllTables" />
+    <bpmn:sequenceFlow id="Flow_1ya6rzj" sourceRef="returnMenuItemList" targetRef="Gateway_0owip5z" />
+    <bpmn:sequenceFlow id="Flow_0rsq1mo" sourceRef="deleteMenuItems" targetRef="allTablesDeleted" />
+    <bpmn:sequenceFlow id="Flow_0xw3267" sourceRef="allTablesDeleted" targetRef="Gateway_0rdgu2o" />
+    <bpmn:sequenceFlow id="Flow_0l8iiam" sourceRef="deleteRestaurant" targetRef="Gateway_0rdgu2o" />
+    <bpmn:sequenceFlow id="Flow_1nd0glg" sourceRef="Gateway_0rdgu2o" targetRef="restaurantDeleted" />
+    <bpmn:sequenceFlow id="Flow_1dp5fzp" sourceRef="Event_08tk3j4" targetRef="returnMenuItemList" />
+    <bpmn:sequenceFlow id="Flow_13dum5d" sourceRef="displayCloseRestaurantScreen" targetRef="Activity_05zj7s1" />
+    <bpmn:sequenceFlow id="Flow_0786blo" sourceRef="closingTime" targetRef="Gateway_0jkau9r" />
+    <bpmn:sequenceFlow id="Flow_1hth09g" sourceRef="Activity_05zj7s1" targetRef="Gateway_0jkau9r" />
+    <bpmn:sequenceFlow id="Flow_18zuznl" sourceRef="Gateway_0jkau9r" targetRef="deleteAllTables" />
+    <bpmn:sequenceFlow id="Flow_1nq9bk7" sourceRef="createRestaurant" targetRef="enterRestaurantName" />
+    <bpmn:sequenceFlow id="Flow_18iv46c" sourceRef="enterRestaurantName" targetRef="Activity_1qm3mov" />
+    <bpmn:sequenceFlow id="Flow_1j4m27c" name="allTablesDeleted" sourceRef="deleteAllTables" targetRef="deleteMenuItems" />
+    <bpmn:serviceTask id="Activity_1qm3mov" name="Create Database Restaurant" zeebe:modelerTemplate="Template_1s8a2mq" zeebe:modelerTemplateVersion="1">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="createDatabaseRow" />
+        <zeebe:ioMapping>
+          <zeebe:input source="=Restaurant" target="tableName" />
+          <zeebe:input source="={&#34;RestaurantId&#34;:restaurantId}" target="rowData" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_18iv46c</bpmn:incoming>
+      <bpmn:outgoing>Flow_1apm5ay</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmn:message id="Message_3jiif77" name="_updateTableStatus">
     <bpmn:extensionElements>
@@ -772,7 +803,7 @@
       <zeebe:subscription correlationKey="=restaurantId" />
     </bpmn:extensionElements>
   </bpmn:message>
-  <bpmn:message id="Message_2nmjfkr" name="_openRestaurant" />
+  <bpmn:message id="Message_2nmjfkr" name="_createRestaurant" />
   <bpmn:message id="Message_2f2uhqf" name="_getMenuItemList">
     <bpmn:extensionElements>
       <zeebe:subscription correlationKey="=restaurantId" />
@@ -801,168 +832,204 @@
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="RestaurantProcess">
       <bpmndi:BPMNShape id="Participant_0jjqq0w_di" bpmnElement="restaurant" isHorizontal="true">
-        <dc:Bounds x="160" y="130" width="1280" height="350" />
+        <dc:Bounds x="152" y="60" width="1696" height="570" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Lane_1crv3v8_di" bpmnElement="restaurantInstance" isHorizontal="true">
-        <dc:Bounds x="190" y="130" width="1250" height="350" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1hsjswu_di" bpmnElement="openRestaurant">
-        <dc:Bounds x="242" y="203" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="222" y="246" width="80" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1cahc2x_di" bpmnElement="maintainRestaurant">
-        <dc:Bounds x="437" y="181" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1glkft1_di" bpmnElement="deleteMenuItems">
-        <dc:Bounds x="887" y="181" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0tfyqnm_di" bpmnElement="allTablesDeleted">
-        <dc:Bounds x="1071" y="181" width="100" height="80" />
+        <dc:Bounds x="182" y="60" width="1666" height="570" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0yyos1e_di" bpmnElement="Gateway_0slfwp1">
-        <dc:Bounds x="325" y="196" width="50" height="50" />
+        <dc:Bounds x="594" y="266" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1af1mw4_di" bpmnElement="Gateway_1h3r0y2">
+        <dc:Bounds x="814" y="401" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0bjob53_di" bpmnElement="Gateway_0owip5z" isMarkerVisible="true">
+        <dc:Bounds x="684" y="401" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0tfyqnm_di" bpmnElement="allTablesDeleted">
+        <dc:Bounds x="1439" y="251" width="100" height="80" />
+        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0rdgu2o_di" bpmnElement="Gateway_0rdgu2o" isMarkerVisible="true">
-        <dc:Bounds x="1230" y="196" width="50" height="50" />
+        <dc:Bounds x="1598" y="266" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_14ss2n3_di" bpmnElement="restaurantDeleted">
-        <dc:Bounds x="1357" y="203" width="36" height="36" />
+        <dc:Bounds x="1725" y="273" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1347" y="166" width="55" height="27" />
+          <dc:Bounds x="1716" y="236" width="54" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_15fjpvd_di" bpmnElement="returnMenuItemList">
-        <dc:Bounds x="790" y="316" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_1af1mw4_di" bpmnElement="Gateway_1h3r0y2">
-        <dc:Bounds x="545" y="331" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Gateway_0bjob53_di" bpmnElement="Gateway_0owip5z" isMarkerVisible="true">
-        <dc:Bounds x="415" y="331" width="50" height="50" />
+        <dc:Bounds x="1158" y="386" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1mr9t89_di" bpmnElement="deleteRestaurant">
-        <dc:Bounds x="1012" y="270" width="36" height="36" />
+        <dc:Bounds x="1380" y="340" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="987" y="311" width="85" height="14" />
+          <dc:Bounds x="1356" y="381" width="84" height="14" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1a1jfbp_di" bpmnElement="deleteAllTables">
-        <dc:Bounds x="661" y="181" width="100" height="80" />
-        <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1v7tq8c_di" bpmnElement="Event_08tk3j4">
-        <dc:Bounds x="659" y="338" width="36" height="36" />
+        <dc:Bounds x="1027" y="408" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="642" y="381" width="73" height="27" />
+          <dc:Bounds x="1010" y="451" width="73" height="27" />
         </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_15s26h7_di" bpmnElement="displayCloseRestaurantScreen">
+        <dc:Bounds x="706" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1rmu4ak_di" bpmnElement="Gateway_0jkau9r">
+        <dc:Bounds x="905" y="266" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1bp9mdp_di" bpmnElement="Activity_05zj7s1">
+        <dc:Bounds x="860" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a2qrvx_di" bpmnElement="enterRestaurantName">
+        <dc:Bounds x="310" y="251" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_03eszr2_di" bpmnElement="createRestaurant">
+        <dc:Bounds x="232" y="273" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="211" y="316" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1cahc2x_di" bpmnElement="maintainRestaurant">
+        <dc:Bounds x="706" y="251" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1glkft1_di" bpmnElement="deleteMenuItems">
+        <dc:Bounds x="1255" y="251" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a1jfbp_di" bpmnElement="deleteAllTables">
+        <dc:Bounds x="1029" y="251" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_11z1wvg_di" bpmnElement="Activity_1qm3mov">
+        <dc:Bounds x="450" y="251" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0d2yyvx_di" bpmnElement="closingTime">
-        <dc:Bounds x="519" y="203" width="36" height="36" />
+        <dc:Bounds x="788" y="273" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="565" y="203" width="59" height="14" />
+          <dc:Bounds x="834" y="273" width="59" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="BPMNEdge_1oy25j8" bpmnElement="Flow_1nq9bk7">
-        <di:waypoint x="278" y="221" />
-        <di:waypoint x="325" y="221" />
+      <bpmndi:BPMNEdge id="Flow_1apm5ay_di" bpmnElement="Flow_1apm5ay">
+        <di:waypoint x="550" y="291" />
+        <di:waypoint x="594" y="291" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0x8br4e_di" bpmnElement="Flow_0x8br4e">
-        <di:waypoint x="375" y="221" />
-        <di:waypoint x="437" y="221" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1j4m27c_di" bpmnElement="Flow_1j4m27c">
-        <di:waypoint x="761" y="221" />
-        <di:waypoint x="887" y="221" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="770" y="203" width="81" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0rsq1mo_di" bpmnElement="Flow_0rsq1mo">
-        <di:waypoint x="987" y="221" />
-        <di:waypoint x="1071" y="221" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0xw3267_di" bpmnElement="Flow_0xw3267">
-        <di:waypoint x="1171" y="221" />
-        <di:waypoint x="1230" y="221" />
+        <di:waypoint x="644" y="291" />
+        <di:waypoint x="706" y="291" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_10cup2o_di" bpmnElement="Flow_10cup2o">
-        <di:waypoint x="350" y="246" />
-        <di:waypoint x="350" y="356" />
-        <di:waypoint x="415" y="356" />
+        <di:waypoint x="619" y="316" />
+        <di:waypoint x="619" y="426" />
+        <di:waypoint x="684" y="426" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17m885i_di" bpmnElement="Flow_17m885i">
+        <di:waypoint x="619" y="266" />
+        <di:waypoint x="619" y="140" />
+        <di:waypoint x="706" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0a69bi6_di" bpmnElement="Flow_0a69bi6">
+        <di:waypoint x="734" y="426" />
+        <di:waypoint x="814" y="426" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uett9b_di" bpmnElement="Flow_0uett9b">
+        <di:waypoint x="839" y="401" />
+        <di:waypoint x="839" y="358" />
+        <di:waypoint x="1380" y="358" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0fq0crq_di" bpmnElement="Flow_0fq0crq">
+        <di:waypoint x="864" y="426" />
+        <di:waypoint x="1027" y="426" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ya6rzj_di" bpmnElement="Flow_1ya6rzj">
+        <di:waypoint x="1208" y="466" />
+        <di:waypoint x="1208" y="506" />
+        <di:waypoint x="709" y="506" />
+        <di:waypoint x="709" y="451" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0rsq1mo_di" bpmnElement="Flow_0rsq1mo">
+        <di:waypoint x="1355" y="291" />
+        <di:waypoint x="1439" y="291" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xw3267_di" bpmnElement="Flow_0xw3267">
+        <di:waypoint x="1539" y="291" />
+        <di:waypoint x="1598" y="291" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0l8iiam_di" bpmnElement="Flow_0l8iiam">
-        <di:waypoint x="1048" y="288" />
-        <di:waypoint x="1255" y="288" />
-        <di:waypoint x="1255" y="246" />
+        <di:waypoint x="1416" y="358" />
+        <di:waypoint x="1623" y="358" />
+        <di:waypoint x="1623" y="316" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1nd0glg_di" bpmnElement="Flow_1nd0glg">
-        <di:waypoint x="1280" y="221" />
-        <di:waypoint x="1357" y="221" />
+        <di:waypoint x="1648" y="291" />
+        <di:waypoint x="1725" y="291" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="1316" y="133" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1dp5fzp_di" bpmnElement="Flow_1dp5fzp">
-        <di:waypoint x="695" y="356" />
-        <di:waypoint x="790" y="356" />
+        <di:waypoint x="1063" y="426" />
+        <di:waypoint x="1158" y="426" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1ya6rzj_di" bpmnElement="Flow_1ya6rzj">
-        <di:waypoint x="840" y="396" />
-        <di:waypoint x="840" y="436" />
-        <di:waypoint x="440" y="436" />
-        <di:waypoint x="440" y="381" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0a69bi6_di" bpmnElement="Flow_0a69bi6">
-        <di:waypoint x="465" y="356" />
-        <di:waypoint x="545" y="356" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0uett9b_di" bpmnElement="Flow_0uett9b">
-        <di:waypoint x="570" y="331" />
-        <di:waypoint x="570" y="288" />
-        <di:waypoint x="1012" y="288" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0fq0crq_di" bpmnElement="Flow_0fq0crq">
-        <di:waypoint x="595" y="356" />
-        <di:waypoint x="659" y="356" />
+      <bpmndi:BPMNEdge id="Flow_13dum5d_di" bpmnElement="Flow_13dum5d">
+        <di:waypoint x="806" y="140" />
+        <di:waypoint x="860" y="140" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0786blo_di" bpmnElement="Flow_0786blo">
-        <di:waypoint x="555" y="221" />
-        <di:waypoint x="661" y="221" />
+        <di:waypoint x="824" y="291" />
+        <di:waypoint x="905" y="291" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1hth09g_di" bpmnElement="Flow_1hth09g">
+        <di:waypoint x="930" y="180" />
+        <di:waypoint x="930" y="266" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18zuznl_di" bpmnElement="Flow_18zuznl">
+        <di:waypoint x="955" y="291" />
+        <di:waypoint x="1029" y="291" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1oy25j8" bpmnElement="Flow_1nq9bk7">
+        <di:waypoint x="268" y="291" />
+        <di:waypoint x="310" y="291" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18iv46c_di" bpmnElement="Flow_18iv46c">
+        <di:waypoint x="410" y="291" />
+        <di:waypoint x="450" y="291" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1j4m27c_di" bpmnElement="Flow_1j4m27c">
+        <di:waypoint x="1129" y="291" />
+        <di:waypoint x="1255" y="291" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1138" y="273" width="81" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="TextAnnotation_159fs3r_di" bpmnElement="TextAnnotation_159fs3r">
-        <dc:Bounds x="847" y="80" width="180" height="44" />
+        <dc:Bounds x="1215" y="170" width="180" height="44" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Association_0qfkrfo_di" bpmnElement="Association_0qfkrfo">
-        <di:waypoint x="925" y="181" />
-        <di:waypoint x="908" y="124" />
+        <di:waypoint x="1290" y="251" />
+        <di:waypoint x="1277" y="214" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
   <bpmndi:BPMNDiagram id="BPMNDiagram_07qyd6a">
     <bpmndi:BPMNPlane id="BPMNPlane_1d35ctm" bpmnElement="maintainRestaurant">
-      <bpmndi:BPMNShape id="BPMNShape_0l1evsf" bpmnElement="createMenuItem">
-        <dc:Bounds x="1041" y="318" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_0hpjot0" bpmnElement="deleteMenuItem">
-        <dc:Bounds x="1102" y="500" width="100" height="80" />
+        <dc:Bounds x="800" y="500" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1qcrcrd_di" bpmnElement="Gateway_18l2yqm">
-        <dc:Bounds x="735" y="237" width="50" height="50" />
+        <dc:Bounds x="433" y="237" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="BPMNShape_1p0t2c0" bpmnElement="Gateway_1acbmu0" isMarkerVisible="true">
-        <dc:Bounds x="816" y="425" width="50" height="50" />
+        <dc:Bounds x="514" y="425" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_1f07slc_di" bpmnElement="Gateway_1f07slc" isMarkerVisible="true">
-        <dc:Bounds x="815" y="51" width="50" height="50" />
+        <dc:Bounds x="513" y="51" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="maintainRestaurantStart">
         <dc:Bounds x="342" y="244" width="36" height="36" />
@@ -971,275 +1038,264 @@
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ldw52h_di" bpmnElement="deleteTable">
-        <dc:Bounds x="1040" y="-54" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_0escedm_di" bpmnElement="createTable">
-        <dc:Bounds x="1040" y="126" width="100" height="80" />
+        <dc:Bounds x="738" y="-54" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0k0x6nz_di" bpmnElement="createOrDeleteTable" isMarkerVisible="true">
-        <dc:Bounds x="1305" y="51" width="50" height="50" />
+        <dc:Bounds x="1003" y="51" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1303" y="108" width="53" height="27" />
+          <dc:Bounds x="1002" y="108" width="51" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0vop34s_di" bpmnElement="createOrDeleteMenuItem" isMarkerVisible="true">
-        <dc:Bounds x="1306" y="425" width="50" height="50" />
+        <dc:Bounds x="1004" y="425" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1305" y="482" width="53" height="27" />
+          <dc:Bounds x="1004" y="482" width="51" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1p4jzpe_di" bpmnElement="replaceTable">
-        <dc:Bounds x="1480" y="36" width="100" height="80" />
+        <dc:Bounds x="1178" y="36" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0775kkk_di" bpmnElement="Gateway_0775kkk" isMarkerVisible="true">
-        <dc:Bounds x="1205" y="141" width="50" height="50" />
+        <dc:Bounds x="903" y="141" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0dj4kts_di" bpmnElement="Gateway_0dj4kts" isMarkerVisible="true">
-        <dc:Bounds x="1204" y="333" width="50" height="50" />
+        <dc:Bounds x="902" y="333" width="50" height="50" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_17vxtva_di" bpmnElement="replaceMenuItem">
-        <dc:Bounds x="1480" y="410" width="100" height="80" />
+        <dc:Bounds x="1178" y="410" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1k9a6t8_di" bpmnElement="updateListOfTables">
-        <dc:Bounds x="880" y="126" width="100" height="80" />
+        <dc:Bounds x="578" y="126" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0xu41kh_di" bpmnElement="updateListOfMenuItems">
-        <dc:Bounds x="881" y="318" width="100" height="80" />
+        <dc:Bounds x="579" y="318" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0gm9ops_di" bpmnElement="removeFromListOfTables">
-        <dc:Bounds x="880" y="-54" width="100" height="80" />
+        <dc:Bounds x="578" y="-54" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1kpt1xy_di" bpmnElement="replaceInListOfTables">
-        <dc:Bounds x="1480" y="186" width="100" height="80" />
+        <dc:Bounds x="1178" y="186" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1ddt9ba_di" bpmnElement="replaceInListOfMenuItems">
-        <dc:Bounds x="1480" y="290" width="100" height="80" />
+        <dc:Bounds x="1178" y="290" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_00q830h_di" bpmnElement="removeFromListOfMenuItems">
-        <dc:Bounds x="890" y="500" width="100" height="80" />
+        <dc:Bounds x="588" y="500" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_1xdzbh6_di" bpmnElement="_closingTime">
-        <dc:Bounds x="822" y="244" width="36" height="36" />
+        <dc:Bounds x="520" y="244" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="808" y="287" width="64" height="14" />
+          <dc:Bounds x="506" y="287" width="65" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_075t2oj_di" bpmnElement="endMaintainRestaurant">
-        <dc:Bounds x="911" y="244" width="36" height="36" />
+        <dc:Bounds x="609" y="244" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="946" y="248" width="65" height="27" />
+          <dc:Bounds x="644" y="248" width="65" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_10g9z8t_di" bpmnElement="createDefaultMenuItem">
-        <dc:Bounds x="430" y="222" width="100" height="80" />
-        <bpmndi:BPMNLabel />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1bht9ox_di" bpmnElement="addToMenuItemList">
-        <dc:Bounds x="580" y="222" width="100" height="80" />
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_13jk0ot_di" bpmnElement="createAndDeleteTables">
-        <dc:Bounds x="970" y="36" width="100" height="80" />
+        <dc:Bounds x="668" y="36" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0lonsfs_di" bpmnElement="createAndDeleteMenuItems">
-        <dc:Bounds x="970" y="410" width="100" height="80" />
+        <dc:Bounds x="668" y="410" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_0e1n8k9_di" bpmnElement="updateTables">
-        <dc:Bounds x="1162" y="58" width="36" height="36" />
+        <dc:Bounds x="860" y="58" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1147" y="101" width="66" height="14" />
+          <dc:Bounds x="845" y="101" width="66" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_08m4z7z_di" bpmnElement="updateMenu">
-        <dc:Bounds x="1162" y="432" width="36" height="36" />
+        <dc:Bounds x="860" y="432" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1150" y="475" width="62" height="14" />
+          <dc:Bounds x="848" y="475" width="62" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0l1evsf" bpmnElement="createMenuItem">
+        <dc:Bounds x="739" y="318" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0escedm_di" bpmnElement="createTable">
+        <dc:Bounds x="738" y="126" width="100" height="80" />
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_0jsku5b_di" bpmnElement="Flow_0jsku5b">
-        <di:waypoint x="865" y="76" />
-        <di:waypoint x="970" y="76" />
+        <di:waypoint x="563" y="76" />
+        <di:waypoint x="668" y="76" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1xgmy90_di" bpmnElement="Flow_1g9w2w2">
-        <di:waypoint x="1330" y="51" />
-        <di:waypoint x="1330" y="-14" />
-        <di:waypoint x="1140" y="-14" />
+        <di:waypoint x="1028" y="51" />
+        <di:waypoint x="1028" y="-14" />
+        <di:waypoint x="838" y="-14" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1332" y="17" width="30" height="14" />
+          <dc:Bounds x="1030" y="17" width="30" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1g9w2w1_di" bpmnElement="Flow_1g9w2w1">
-        <di:waypoint x="1330" y="101" />
-        <di:waypoint x="1330" y="166" />
-        <di:waypoint x="1255" y="166" />
+        <di:waypoint x="1028" y="101" />
+        <di:waypoint x="1028" y="166" />
+        <di:waypoint x="953" y="166" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1331" y="143" width="31" height="14" />
+          <dc:Bounds x="1029" y="143" width="31" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_04xtbv3_di" bpmnElement="Flow_1g9w2w3">
-        <di:waypoint x="1331" y="425" />
-        <di:waypoint x="1331" y="358" />
-        <di:waypoint x="1254" y="358" />
+        <di:waypoint x="1029" y="425" />
+        <di:waypoint x="1029" y="358" />
+        <di:waypoint x="952" y="358" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1331" y="396" width="31" height="14" />
+          <dc:Bounds x="1029" y="396" width="31" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1kbrunt_di" bpmnElement="Flow_1kbrunt">
-        <di:waypoint x="1041" y="358" />
-        <di:waypoint x="981" y="358" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1keg2sj_di" bpmnElement="Flow_1g9w2w4">
-        <di:waypoint x="1331" y="475" />
-        <di:waypoint x="1331" y="552" />
-        <di:waypoint x="1202" y="552" />
+        <di:waypoint x="1029" y="475" />
+        <di:waypoint x="1029" y="552" />
+        <di:waypoint x="900" y="552" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1332" y="523" width="30" height="14" />
+          <dc:Bounds x="1030" y="523" width="30" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1vs4aof_di" bpmnElement="Flow_1vs4aof">
-        <di:waypoint x="1102" y="540" />
-        <di:waypoint x="990" y="540" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_16a3hrh_di" bpmnElement="Flow_16a3hrh">
-        <di:waypoint x="530" y="262" />
-        <di:waypoint x="580" y="262" />
+        <di:waypoint x="800" y="540" />
+        <di:waypoint x="688" y="540" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0zpolgk_di" bpmnElement="Flow_0zpolgk">
-        <di:waypoint x="760" y="237" />
-        <di:waypoint x="760" y="76" />
-        <di:waypoint x="815" y="76" />
+        <di:waypoint x="458" y="237" />
+        <di:waypoint x="458" y="76" />
+        <di:waypoint x="513" y="76" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_14gvv2n_di" bpmnElement="Flow_14gvv2n">
-        <di:waypoint x="760" y="287" />
-        <di:waypoint x="760" y="450" />
-        <di:waypoint x="816" y="450" />
+        <di:waypoint x="458" y="287" />
+        <di:waypoint x="458" y="450" />
+        <di:waypoint x="514" y="450" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="BPMNEdge_0aru9pd" bpmnElement="Flow_1bnvfkr">
-        <di:waypoint x="866" y="450" />
-        <di:waypoint x="970" y="450" />
+        <di:waypoint x="564" y="450" />
+        <di:waypoint x="668" y="450" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0sx8kzs_di" bpmnElement="Flow_0sx8kzs">
-        <di:waypoint x="1040" y="-14" />
-        <di:waypoint x="980" y="-14" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1hcphhz_di" bpmnElement="Flow_1hcphhz">
-        <di:waypoint x="1040" y="166" />
-        <di:waypoint x="980" y="166" />
+        <di:waypoint x="738" y="-14" />
+        <di:waypoint x="678" y="-14" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_00vguto_di" bpmnElement="Flow_00vguto">
-        <di:waypoint x="1070" y="76" />
-        <di:waypoint x="1162" y="76" />
+        <di:waypoint x="768" y="76" />
+        <di:waypoint x="860" y="76" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0d6fw76_di" bpmnElement="Flow_0d6fw76">
-        <di:waypoint x="1070" y="450" />
-        <di:waypoint x="1162" y="450" />
+        <di:waypoint x="768" y="450" />
+        <di:waypoint x="860" y="450" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1lry2gj_di" bpmnElement="Flow_1lry2gj">
-        <di:waypoint x="1355" y="76" />
-        <di:waypoint x="1410" y="76" />
-        <di:waypoint x="1410" y="-94" />
-        <di:waypoint x="760" y="-94" />
-        <di:waypoint x="760" y="76" />
-        <di:waypoint x="815" y="76" />
+        <di:waypoint x="1053" y="76" />
+        <di:waypoint x="1108" y="76" />
+        <di:waypoint x="1108" y="-94" />
+        <di:waypoint x="458" y="-94" />
+        <di:waypoint x="458" y="76" />
+        <di:waypoint x="513" y="76" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1350" y="-91" width="32" height="14" />
+          <dc:Bounds x="1048" y="-91" width="32" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0qn9qdh_di" bpmnElement="Flow_0qn9qdh">
-        <di:waypoint x="1356" y="450" />
-        <di:waypoint x="1401" y="450" />
-        <di:waypoint x="1401" y="610" />
-        <di:waypoint x="761" y="610" />
-        <di:waypoint x="761" y="450" />
-        <di:waypoint x="816" y="450" />
+        <di:waypoint x="1054" y="450" />
+        <di:waypoint x="1099" y="450" />
+        <di:waypoint x="1099" y="610" />
+        <di:waypoint x="459" y="610" />
+        <di:waypoint x="459" y="450" />
+        <di:waypoint x="514" y="450" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1354" y="592" width="32" height="14" />
+          <dc:Bounds x="1052" y="592" width="32" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1w7tv0l_di" bpmnElement="Flow_1w7tv0l">
-        <di:waypoint x="1355" y="76" />
-        <di:waypoint x="1480" y="76" />
+        <di:waypoint x="1053" y="76" />
+        <di:waypoint x="1178" y="76" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1399" y="58" width="37" height="14" />
+          <dc:Bounds x="1097" y="58" width="37" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1mx22co_di" bpmnElement="Flow_1mx22co">
-        <di:waypoint x="1530" y="116" />
-        <di:waypoint x="1530" y="186" />
+        <di:waypoint x="1228" y="116" />
+        <di:waypoint x="1228" y="186" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0qebzub_di" bpmnElement="Flow_0qebzub">
-        <di:waypoint x="1205" y="166" />
-        <di:waypoint x="1140" y="166" />
+        <di:waypoint x="903" y="166" />
+        <di:waypoint x="838" y="166" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_15jukm2_di" bpmnElement="Flow_15jukm2">
-        <di:waypoint x="1356" y="450" />
-        <di:waypoint x="1480" y="450" />
+        <di:waypoint x="1054" y="450" />
+        <di:waypoint x="1178" y="450" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1405" y="432" width="37" height="14" />
+          <dc:Bounds x="1103" y="432" width="37" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1h9l8a2_di" bpmnElement="Flow_1h9l8a2">
-        <di:waypoint x="1530" y="410" />
-        <di:waypoint x="1530" y="370" />
+        <di:waypoint x="1228" y="410" />
+        <di:waypoint x="1228" y="370" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_12z7sqr_di" bpmnElement="Flow_12z7sqr">
-        <di:waypoint x="1204" y="358" />
-        <di:waypoint x="1141" y="358" />
+        <di:waypoint x="902" y="358" />
+        <di:waypoint x="839" y="358" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1r4uxu1_di" bpmnElement="Flow_1r4uxu1">
-        <di:waypoint x="880" y="166" />
-        <di:waypoint x="840" y="166" />
-        <di:waypoint x="840" y="101" />
+        <di:waypoint x="578" y="166" />
+        <di:waypoint x="538" y="166" />
+        <di:waypoint x="538" y="101" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_092ibj7_di" bpmnElement="Flow_092ibj7">
-        <di:waypoint x="881" y="358" />
-        <di:waypoint x="841" y="358" />
-        <di:waypoint x="841" y="425" />
+        <di:waypoint x="579" y="358" />
+        <di:waypoint x="539" y="358" />
+        <di:waypoint x="539" y="425" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1k52wbx_di" bpmnElement="Flow_1k52wbx">
-        <di:waypoint x="880" y="-14" />
-        <di:waypoint x="840" y="-14" />
-        <di:waypoint x="840" y="51" />
+        <di:waypoint x="578" y="-14" />
+        <di:waypoint x="538" y="-14" />
+        <di:waypoint x="538" y="51" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1d3kmyp_di" bpmnElement="Flow_1d3kmyp">
-        <di:waypoint x="1480" y="226" />
-        <di:waypoint x="1230" y="226" />
-        <di:waypoint x="1230" y="191" />
+        <di:waypoint x="1178" y="226" />
+        <di:waypoint x="928" y="226" />
+        <di:waypoint x="928" y="191" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0fq98vh_di" bpmnElement="Flow_0fq98vh">
-        <di:waypoint x="1480" y="310" />
-        <di:waypoint x="1229" y="310" />
-        <di:waypoint x="1229" y="333" />
+        <di:waypoint x="1178" y="310" />
+        <di:waypoint x="927" y="310" />
+        <di:waypoint x="927" y="333" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0hz1sys_di" bpmnElement="Flow_0hz1sys">
-        <di:waypoint x="890" y="540" />
-        <di:waypoint x="841" y="540" />
-        <di:waypoint x="841" y="475" />
+        <di:waypoint x="588" y="540" />
+        <di:waypoint x="539" y="540" />
+        <di:waypoint x="539" y="475" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_18qt4hd_di" bpmnElement="Flow_18qt4hd">
-        <di:waypoint x="785" y="262" />
-        <di:waypoint x="822" y="262" />
+        <di:waypoint x="483" y="262" />
+        <di:waypoint x="520" y="262" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_09f8c1b_di" bpmnElement="Flow_09f8c1b">
-        <di:waypoint x="858" y="262" />
-        <di:waypoint x="911" y="262" />
+        <di:waypoint x="556" y="262" />
+        <di:waypoint x="609" y="262" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_07qn6ob_di" bpmnElement="Flow_07qn6ob">
         <di:waypoint x="378" y="262" />
-        <di:waypoint x="430" y="262" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_0r4jxvh_di" bpmnElement="Flow_0r4jxvh">
-        <di:waypoint x="680" y="262" />
-        <di:waypoint x="735" y="262" />
+        <di:waypoint x="433" y="262" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0hm961y_di" bpmnElement="Flow_0hm961y">
-        <di:waypoint x="1198" y="76" />
-        <di:waypoint x="1305" y="76" />
+        <di:waypoint x="896" y="76" />
+        <di:waypoint x="1003" y="76" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1cgxoeg_di" bpmnElement="Flow_1cgxoeg">
-        <di:waypoint x="1198" y="450" />
-        <di:waypoint x="1306" y="450" />
+        <di:waypoint x="896" y="450" />
+        <di:waypoint x="1004" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kbrunt_di" bpmnElement="Flow_1kbrunt">
+        <di:waypoint x="739" y="358" />
+        <di:waypoint x="679" y="358" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1hcphhz_di" bpmnElement="Flow_1hcphhz">
+        <di:waypoint x="738" y="166" />
+        <di:waypoint x="678" y="166" />
       </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>

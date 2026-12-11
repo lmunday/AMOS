@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1y2kcjw" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Web Modeler" exporterVersion="64d4476" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1y2kcjw" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.51.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
   <bpmn:collaboration id="Customer">
     <bpmn:documentation>{"customer:"{
 	"customerId": "BaldrickFL",
@@ -19,7 +19,7 @@
     </bpmn:participant>
   </bpmn:collaboration>
   <bpmn:process id="customerProcess" name="Customer Process" isExecutable="true">
-    <bpmn:startEvent id="_createCustomer" name="_createCustomer">
+    <bpmn:startEvent id="createCustomer" name="createCustomer">
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="=customerId" target="customerId" />
@@ -70,12 +70,12 @@
       <bpmn:incoming>Flow_051knyx</bpmn:incoming>
       <bpmn:outgoing>Flow_0o69cdr</bpmn:outgoing>
     </bpmn:sendTask>
-    <bpmn:sequenceFlow id="Flow_0o8u116" sourceRef="_createCustomer" targetRef="createCustomerRequest" />
-    <bpmn:sequenceFlow id="Flow_1vkwld7" sourceRef="Gateway_0gdbb8y" targetRef="_deleteCustomer" />
+    <bpmn:sequenceFlow id="Flow_0o8u116" sourceRef="createCustomer" targetRef="createCustomerRequest" />
+    <bpmn:sequenceFlow id="Flow_1vkwld7" sourceRef="Gateway_0gdbb8y" targetRef="deleteCustomer" />
     <bpmn:sequenceFlow id="Flow_0ixmq0c" sourceRef="createCustomerRequest" targetRef="Gateway_0i5wuoh" />
-    <bpmn:sequenceFlow id="Flow_051knyx" sourceRef="_deleteCustomer" targetRef="_deleteCustomerRequest" />
+    <bpmn:sequenceFlow id="Flow_051knyx" sourceRef="deleteCustomer" targetRef="_deleteCustomerRequest" />
     <bpmn:sequenceFlow id="Flow_0o69cdr" sourceRef="_deleteCustomerRequest" targetRef="customerDeleted" />
-    <bpmn:intermediateCatchEvent id="_deleteCustomer" name="_deleteCustomer">
+    <bpmn:intermediateCatchEvent id="deleteCustomer" name="deleteCustomer">
       <bpmn:extensionElements>
         <zeebe:ioMapping>
           <zeebe:output source="=&#34;Deleted&#34;" target="state" />
@@ -141,10 +141,10 @@
         <dc:Bounds x="150" y="110" width="900" height="290" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_1gp3rqs_di" bpmnElement="_createCustomer">
+      <bpmndi:BPMNShape id="Event_1gp3rqs_di" bpmnElement="createCustomer">
         <dc:Bounds x="212" y="292" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="189" y="335" width="85" height="14" />
+          <dc:Bounds x="192" y="335" width="79" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_0z53ikl_di" bpmnElement="createCustomerRequest">
@@ -160,10 +160,10 @@
         <dc:Bounds x="790" y="270" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_09c711g_di" bpmnElement="_deleteCustomer">
+      <bpmndi:BPMNShape id="Event_09c711g_di" bpmnElement="deleteCustomer">
         <dc:Bounds x="687" y="292" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="673" y="268" width="85" height="14" />
+          <dc:Bounds x="677" y="268" width="78" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0lwd94r_di" bpmnElement="Gateway_0gdbb8y">
@@ -172,7 +172,7 @@
       <bpmndi:BPMNShape id="Event_1yalyes_di" bpmnElement="updateCustomerStatus">
         <dc:Bounds x="582" y="172" width="36" height="36" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="555" y="142" width="90" height="27" />
+          <dc:Bounds x="557" y="142" width="89" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_0i5wuoh_di" bpmnElement="Gateway_0i5wuoh" isMarkerVisible="true">

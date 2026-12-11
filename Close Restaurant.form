@@ -1,0 +1,55 @@
+{
+  "components": [
+    {
+      "text": "# Administration Display",
+      "type": "text",
+      "layout": {
+        "row": "Row_02wfcqm",
+        "columns": null
+      },
+      "id": "Field_0y2m9rf"
+    },
+    {
+      "text": "Complete this task to close the restaurant.",
+      "type": "text",
+      "layout": {
+        "row": "Row_09vpn4o",
+        "columns": null
+      },
+      "id": "Field_1huuu3n"
+    },
+    {
+      "label": "Close Restaurant",
+      "action": "submit",
+      "type": "button",
+      "layout": {
+        "row": "Row_1oxx219",
+        "columns": 3
+      },
+      "id": "Field_14s35cr"
+    },
+    {
+      "label": "Restaurant Name",
+      "type": "textfield",
+      "layout": {
+        "row": "Row_1oxx219",
+        "columns": 5
+      },
+      "id": "Field_0u0uyrx",
+      "key": "restaurantId",
+      "validate": {
+        "required": false
+      },
+      "readonly": true
+    }
+  ],
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.51.1"
+  },
+  "schemaVersion": 19,
+  "id": "CloseRestaurant",
+  "type": "default"
+}
