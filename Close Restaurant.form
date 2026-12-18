@@ -41,6 +41,18 @@
         "required": false
       },
       "readonly": true
+    },
+    {
+      "text": "{\"restaurantId\":\"Safari\"}",
+      "type": "text",
+      "layout": {
+        "row": "Row_0o0z0oq",
+        "columns": null
+      },
+      "id": "Field_136qgi8",
+      "conditional": {
+        "hide": "=true"
+      }
     }
   ],
   "executionPlatform": "Camunda Cloud",

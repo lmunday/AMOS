@@ -44,7 +44,6 @@
     <bpmn:textAnnotation id="TextAnnotation_1dj9jrl">
       <bpmn:text>Keep a record of the number of times order is placed, so that the ordered item ID is unique no matter how many times it is ordered.</bpmn:text>
     </bpmn:textAnnotation>
-    <bpmn:association id="Association_0ykldc7" associationDirection="None" sourceRef="placeOrder" targetRef="TextAnnotation_1dj9jrl" />
   </bpmn:collaboration>
   <bpmn:process id="orderProcess" name="Order Process" isExecutable="true">
     <bpmn:startEvent id="createOrder" name="createOrder">
@@ -74,14 +73,7 @@
     <bpmn:eventBasedGateway id="Gateway_1i1rtf8">
       <bpmn:incoming>Flow_1nbdykj</bpmn:incoming>
       <bpmn:outgoing>Flow_1b8fljt</bpmn:outgoing>
-      <bpmn:outgoing>Flow_07o0pp3</bpmn:outgoing>
     </bpmn:eventBasedGateway>
-    <bpmn:intermediateCatchEvent id="placeOrder" name="placeOrder">
-      <bpmn:extensionElements />
-      <bpmn:incoming>Flow_07o0pp3</bpmn:incoming>
-      <bpmn:outgoing>Flow_1u8kh0f</bpmn:outgoing>
-      <bpmn:messageEventDefinition id="MessageEventDefinition_1n1jnni" messageRef="Message_30d41qv" />
-    </bpmn:intermediateCatchEvent>
     <bpmn:endEvent id="orderDeleted" name="Order Deleted">
       <bpmn:incoming>Flow_0j6bfuc</bpmn:incoming>
     </bpmn:endEvent>
@@ -110,9 +102,7 @@
     <bpmn:sequenceFlow id="Flow_1thyqp6" sourceRef="requestBill" targetRef="createBill" />
     <bpmn:sequenceFlow id="Flow_1sypaqa" sourceRef="orderMenuItems" targetRef="Gateway_0iffr9v" />
     <bpmn:sequenceFlow id="Flow_1nbdykj" sourceRef="Gateway_0iffr9v" targetRef="Gateway_1i1rtf8" />
-    <bpmn:sequenceFlow id="Flow_07o0pp3" sourceRef="Gateway_1i1rtf8" targetRef="placeOrder" />
     <bpmn:sequenceFlow id="Flow_1b8fljt" sourceRef="Gateway_1i1rtf8" targetRef="requestBill" />
-    <bpmn:sequenceFlow id="Flow_1u8kh0f" sourceRef="placeOrder" targetRef="Activity_10agv0k" />
     <bpmn:sequenceFlow id="Flow_1s1hbcg" sourceRef="deleteOrderedFood" targetRef="deleteBill" />
     <bpmn:sequenceFlow id="Flow_0j6bfuc" sourceRef="deleteBill" targetRef="orderDeleted" />
     <bpmn:sequenceFlow id="Flow_0qu7wk9" sourceRef="createDatabaseOrder0" targetRef="Gateway_0iffr9v" />
@@ -355,7 +345,6 @@
       <bpmn:association id="Association_1x5d2fj" associationDirection="None" sourceRef="createOrderedFood" targetRef="TextAnnotation_0nse6er" />
     </bpmn:subProcess>
     <bpmn:serviceTask id="Activity_10agv0k" name="Increment Current Order Number">
-      <bpmn:incoming>Flow_1u8kh0f</bpmn:incoming>
       <bpmn:outgoing>Flow_1qvg7pt</bpmn:outgoing>
     </bpmn:serviceTask>
   </bpmn:process>
@@ -381,12 +370,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Gateway_16q17gp_di" bpmnElement="Gateway_1i1rtf8">
         <dc:Bounds x="572" y="245" width="50" height="50" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Event_0726d0x_di" bpmnElement="placeOrder">
-        <dc:Bounds x="690" y="252" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="681" y="228" width="55" height="14" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Event_02vlkhk_di" bpmnElement="orderDeleted">
         <dc:Bounds x="1941" y="252" width="36" height="36" />
@@ -453,18 +436,10 @@
         <di:waypoint x="533" y="270" />
         <di:waypoint x="572" y="270" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_07o0pp3_di" bpmnElement="Flow_07o0pp3">
-        <di:waypoint x="622" y="270" />
-        <di:waypoint x="690" y="270" />
-      </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1b8fljt_di" bpmnElement="Flow_1b8fljt">
         <di:waypoint x="597" y="295" />
         <di:waypoint x="597" y="350" />
         <di:waypoint x="706" y="350" />
-      </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_1u8kh0f_di" bpmnElement="Flow_1u8kh0f">
-        <di:waypoint x="726" y="270" />
-        <di:waypoint x="790" y="270" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1s1hbcg_di" bpmnElement="Flow_1s1hbcg">
         <di:waypoint x="1401" y="430" />
@@ -504,10 +479,6 @@
         <dc:Bounds x="669" y="100" width="210" height="70" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Association_0ykldc7_di" bpmnElement="Association_0ykldc7">
-        <di:waypoint x="709" y="252" />
-        <di:waypoint x="713" y="170" />
-      </bpmndi:BPMNEdge>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1aklkfm">
