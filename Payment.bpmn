@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<<<<<<< Updated upstream
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1y2kcjw" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.51.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+=======
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1y2kcjw" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.51.1" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.9.0">
+>>>>>>> Stashed changes
   <bpmn:message id="Message_1tulqo0" name="_createPayment" />
   <bpmn:message id="Message_1h1oldh">
     <bpmn:extensionElements>
@@ -25,14 +29,22 @@
 }</bpmn:documentation>
     </bpmn:participant>
     <bpmn:textAnnotation id="TextAnnotation_1qvgqmu">
+<<<<<<< Updated upstream
       <bpmn:text>restaurantTable, amount, paymentType, Information, result.</bpmn:text>
+=======
+      <bpmn:text>restaurantTable, amount, paymentType, Information, result. paymentNumber</bpmn:text>
+>>>>>>> Stashed changes
     </bpmn:textAnnotation>
     <bpmn:association id="Association_0qoipyn" associationDirection="None" sourceRef="_createPayment" targetRef="TextAnnotation_1qvgqmu" />
   </bpmn:collaboration>
   <bpmn:process id="paymentProcess" name="Payment Process" isExecutable="true">
-    <bpmn:startEvent id="_createPayment" name="_createPayment">
+    <bpmn:sequenceFlow id="Flow_0d5gkyn" sourceRef="getDatabasePayment" targetRef="Activity_1fkzsvj" />
+    <bpmn:sequenceFlow id="Flow_11z8c5u" sourceRef="_createPayment" targetRef="getDatabasePayment" />
+    <bpmn:serviceTask id="getDatabasePayment" name="Get Database Payment" zeebe:modelerTemplate="Template_1l5h53m" zeebe:modelerTemplateVersion="2">
       <bpmn:extensionElements>
+        <zeebe:taskDefinition type="readDatabaseRow" />
         <zeebe:ioMapping>
+<<<<<<< Updated upstream
           <zeebe:output source="=restaurantTable" target="restaurantTable" />
           <zeebe:output source="=0" target="amount" />
           <zeebe:output source="=&#34;&#34;" target="paymentType" />
@@ -44,13 +56,25 @@
       <bpmn:messageEventDefinition id="MessageEventDefinition_0dh0odd" messageRef="Message_1tulqo0" />
     </bpmn:startEvent>
     <bpmn:sequenceFlow id="Flow_0d5gkyn" sourceRef="getDatabasePayment" targetRef="sendPayment" />
+=======
+          <zeebe:input source="=&#34;Payment&#34;" target="tableName" />
+          <zeebe:input source="=&#34;RestaurantTable&#34;" target="correlationKeyField" />
+          <zeebe:input source="=restaurantTable" target="correlationKeyValue" />
+          <zeebe:input source="={}" target="tableRow" />
+          <zeebe:output source="=tableRow" target="payment" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_11z8c5u</bpmn:incoming>
+      <bpmn:outgoing>Flow_0d5gkyn</bpmn:outgoing>
+    </bpmn:serviceTask>
+>>>>>>> Stashed changes
     <bpmn:sendTask id="acceptPayment" name="Accept Payment" zeebe:modelerTemplate="io.camunda.connectors.message.sendtask.v1" zeebe:modelerTemplateVersion="0" zeebe:modelerTemplateIcon="data:image/svg+xml;base64,PHN2ZwogICB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiAgIHdpZHRoPSIyMDAwIgogICBoZWlnaHQ9IjIwMDAiCiAgIHZpZXdCb3g9IjAgMCAyMDAwIDIwMDAiCiAgIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIj4KICA8cGF0aAogICAgIHN0eWxlPSJjb2xvcjojMDAwMDAwIgogICAgIGQ9Im0gMCwyODQgMjAwMCwwIC0xMDAwLDU1NCB6Ii8+CiAgPHBhdGgKICAgICBzdHlsZT0iY29sb3I6IzAwMDAwMCIKICAgICBkPSJtIDAsNDUyIDEwMDAsNTQ4IDEwMDAsLTU0OCAwLDEwOTYgLTIwMDAsMCB6Ii8+Cjwvc3ZnPgo=">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="io.camunda:sendMessage:1" retries="3" />
         <zeebe:ioMapping>
           <zeebe:input source="_acceptPayment" target="messageName" />
           <zeebe:input source="=customerId" target="correlationKey" />
-          <zeebe:input source="={&#34;paymentAmount&#34;:amount}" target="variables" />
+          <zeebe:input source="={&#34;paymentAmount&#34;: payment.amount}" target="variables" />
           <zeebe:input source="publish" target="correlationType.type" />
         </zeebe:ioMapping>
         <zeebe:taskHeaders>
@@ -93,11 +117,18 @@
       <bpmn:messageEventDefinition id="MessageEventDefinition_05cqig8" messageRef="Message_2n4d7cq" />
     </bpmn:intermediateCatchEvent>
     <bpmn:exclusiveGateway id="Gateway_1sd8mx4" name="Payment Result?">
+<<<<<<< Updated upstream
       <bpmn:incoming>Flow_0etr0ee</bpmn:incoming>
       <bpmn:outgoing>rejected</bpmn:outgoing>
       <bpmn:outgoing>accepted</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:sequenceFlow id="Flow_0q38yh7" sourceRef="sendPayment" targetRef="verifyPayment" />
+=======
+      <bpmn:incoming>Flow_0ew677v</bpmn:incoming>
+      <bpmn:outgoing>rejected</bpmn:outgoing>
+      <bpmn:outgoing>accepted</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+>>>>>>> Stashed changes
     <bpmn:sequenceFlow id="accepted" name="accepted" sourceRef="Gateway_1sd8mx4" targetRef="acceptPayment">
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=accepted=true</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
@@ -108,6 +139,7 @@
     <bpmn:sequenceFlow id="Flow_1h67mdd" sourceRef="rejectPayment" targetRef="Gateway_14004gl" />
     <bpmn:sequenceFlow id="Flow_0wviv1w" sourceRef="Gateway_14004gl" targetRef="_deletePayment" />
     <bpmn:sequenceFlow id="Flow_0ftccrg" sourceRef="_deletePayment" targetRef="classNameDeleted" />
+<<<<<<< Updated upstream
     <bpmn:sequenceFlow id="Flow_0etr0ee" sourceRef="verifyPayment" targetRef="Gateway_1sd8mx4" />
     <bpmn:sequenceFlow id="Flow_11z8c5u" sourceRef="_createPayment" targetRef="getDatabasePayment" />
     <bpmn:serviceTask id="getDatabasePayment" name="Get Database Payment" zeebe:modelerTemplate="Template_1l5h53m" zeebe:modelerTemplateVersion="2">
@@ -124,6 +156,23 @@
       <bpmn:incoming>Flow_11z8c5u</bpmn:incoming>
       <bpmn:outgoing>Flow_0d5gkyn</bpmn:outgoing>
     </bpmn:serviceTask>
+=======
+    <bpmn:sequenceFlow id="Flow_0q38yh7" sourceRef="sendPayment" targetRef="verifyPayment" />
+    <bpmn:sequenceFlow id="Flow_0etr0ee" sourceRef="verifyPayment" targetRef="Event_0v19x8w" />
+    <bpmn:sequenceFlow id="Flow_0ew677v" sourceRef="Event_0v19x8w" targetRef="Gateway_1sd8mx4" />
+    <bpmn:sequenceFlow id="Flow_010re2h" sourceRef="Activity_1fkzsvj" targetRef="sendPayment" />
+    <bpmn:scriptTask id="Activity_1fkzsvj" name="Create The Payment Object">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=from json(rowData)" resultVariable="payment" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0d5gkyn</bpmn:incoming>
+      <bpmn:outgoing>Flow_010re2h</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:task id="sendPayment" name="Process Payment">
+      <bpmn:incoming>Flow_010re2h</bpmn:incoming>
+      <bpmn:outgoing>Flow_0q38yh7</bpmn:outgoing>
+    </bpmn:task>
+>>>>>>> Stashed changes
     <bpmn:userTask id="verifyPayment" name="Verify Payment">
       <bpmn:extensionElements>
         <zeebe:userTask />
@@ -135,6 +184,7 @@
       <bpmn:incoming>Flow_0q38yh7</bpmn:incoming>
       <bpmn:outgoing>Flow_0etr0ee</bpmn:outgoing>
     </bpmn:userTask>
+<<<<<<< Updated upstream
     <bpmn:scriptTask id="sendPayment" name="Process Payment">
       <bpmn:extensionElements>
         <zeebe:taskDefinition retries="3" />
@@ -153,19 +203,99 @@
       <bpmn:incoming>Flow_0d5gkyn</bpmn:incoming>
       <bpmn:outgoing>Flow_0q38yh7</bpmn:outgoing>
     </bpmn:scriptTask>
+=======
+    <bpmn:intermediateCatchEvent id="Event_0v19x8w" name="_receivePaymentResult">
+      <bpmn:incoming>Flow_0etr0ee</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ew677v</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1vlqrbb" messageRef="Message_25c52pl" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:startEvent id="_createPayment" name="_createPayment">
+      <bpmn:extensionElements>
+        <zeebe:ioMapping>
+          <zeebe:output source="=restaurantTable" target="restaurantTable" />
+          <zeebe:output source="=0" target="amount" />
+          <zeebe:output source="=&#34;&#34;" target="paymentType" />
+          <zeebe:output source="=&#34;&#34;" target="Information" />
+          <zeebe:output source="=&#34;Processing&#34;" target="result" />
+          <zeebe:output source="={&#34;restaurantTable&#34;:restaurantTable, &#34;PaymentNumber&#34;:0, &#34;Amount&#34;:0, &#34;PaymentType&#34;:&#34;&#34;, &#34;PyamnetInformation&#34;:&#34;&#34;, &#34;PaymentResult&#34;:&#34;Processing&#34;}" target="payment" />
+          <zeebe:output source="=paymentNumber" target="paymentNumber" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_11z8c5u</bpmn:outgoing>
+    </bpmn:startEvent>
+>>>>>>> Stashed changes
   </bpmn:process>
+  <bpmn:message id="Message_25c52pl" name="_receivePaymentResult">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=restaurantTable" />
+    </bpmn:extensionElements>
+  </bpmn:message>
   <bpmndi:BPMNDiagram id="BPMNDiagram_1">
     <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="paymentDiagram">
       <bpmndi:BPMNShape id="Participant_1qtphah_di" bpmnElement="payment" isHorizontal="true">
+<<<<<<< Updated upstream
         <dc:Bounds x="160" y="80" width="1374" height="250" />
+=======
+        <dc:Bounds x="160" y="70" width="1582" height="260" />
+>>>>>>> Stashed changes
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="BPMNShape_046x4ca" bpmnElement="_createPayment">
+      <bpmndi:BPMNShape id="Activity_0c5a0ms_di" bpmnElement="getDatabasePayment">
+        <dc:Bounds x="300" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_00k867b_di" bpmnElement="acceptPayment">
+        <dc:Bounds x="1190" y="100" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0f3revw_di" bpmnElement="rejectPayment">
+        <dc:Bounds x="1195" y="210" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_14004gl_di" bpmnElement="Gateway_14004gl" isMarkerVisible="true">
+        <dc:Bounds x="1369" y="165" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_02vlkhk_di" bpmnElement="classNameDeleted">
+        <dc:Bounds x="1606" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1583" y="215" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ijk4tr_di" bpmnElement="_deletePayment">
+        <dc:Bounds x="1490" y="172" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1468" y="143" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1sd8mx4_di" bpmnElement="Gateway_1sd8mx4" isMarkerVisible="true">
+        <dc:Bounds x="1061" y="115" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1045" y="85" width="84" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0r8ar27_di" bpmnElement="Activity_1fkzsvj">
+        <dc:Bounds x="470" y="100" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ct76qd_di" bpmnElement="sendPayment">
+        <dc:Bounds x="643" y="100" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_08mv776_di" bpmnElement="verifyPayment">
+        <dc:Bounds x="816" y="100" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0guwvlu_di" bpmnElement="Event_0v19x8w">
+        <dc:Bounds x="974" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="950" y="165" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1p9sad8_di" bpmnElement="_createPayment">
         <dc:Bounds x="212" y="122" width="36" height="36" />
         <bpmndi:BPMNLabel>
           <dc:Bounds x="193" y="165" width="81" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+<<<<<<< Updated upstream
       <bpmndi:BPMNShape id="Activity_00k867b_di" bpmnElement="acceptPayment">
         <dc:Bounds x="982" y="100" width="100" height="80" />
         <bpmndi:BPMNLabel />
@@ -249,6 +379,72 @@
       <bpmndi:BPMNEdge id="Flow_0etr0ee_di" bpmnElement="Flow_0etr0ee">
         <di:waypoint x="720" y="140" />
         <di:waypoint x="853" y="140" />
+=======
+      <bpmndi:BPMNEdge id="BPMNEdge_01rbrz7" bpmnElement="Flow_0d5gkyn">
+        <di:waypoint x="400" y="140" />
+        <di:waypoint x="470" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11z8c5u_di" bpmnElement="Flow_11z8c5u">
+        <di:waypoint x="248" y="140" />
+        <di:waypoint x="300" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1bqspgq_di" bpmnElement="accepted">
+        <di:waypoint x="1111" y="140" />
+        <di:waypoint x="1190" y="140" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1134" y="122" width="45" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_016yc85_di" bpmnElement="Flow_016yc85">
+        <di:waypoint x="1290" y="140" />
+        <di:waypoint x="1394" y="140" />
+        <di:waypoint x="1394" y="165" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07h01wz_di" bpmnElement="rejected">
+        <di:waypoint x="1086" y="165" />
+        <di:waypoint x="1086" y="250" />
+        <di:waypoint x="1195" y="250" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1081" y="205" width="40" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1h67mdd_di" bpmnElement="Flow_1h67mdd">
+        <di:waypoint x="1295" y="250" />
+        <di:waypoint x="1394" y="250" />
+        <di:waypoint x="1394" y="215" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wviv1w_di" bpmnElement="Flow_0wviv1w">
+        <di:waypoint x="1419" y="190" />
+        <di:waypoint x="1490" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ftccrg_di" bpmnElement="Flow_0ftccrg">
+        <di:waypoint x="1526" y="190" />
+        <di:waypoint x="1606" y="190" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0q38yh7_di" bpmnElement="Flow_0q38yh7">
+        <di:waypoint x="743" y="140" />
+        <di:waypoint x="816" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0etr0ee_di" bpmnElement="Flow_0etr0ee">
+        <di:waypoint x="916" y="140" />
+        <di:waypoint x="974" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ew677v_di" bpmnElement="Flow_0ew677v">
+        <di:waypoint x="1010" y="140" />
+        <di:waypoint x="1061" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_010re2h_di" bpmnElement="Flow_010re2h">
+        <di:waypoint x="570" y="140" />
+        <di:waypoint x="643" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_1qvgqmu_di" bpmnElement="TextAnnotation_1qvgqmu">
+        <dc:Bounds x="210" y="210" width="112" height="100" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_0qoipyn_di" bpmnElement="Association_0qoipyn">
+        <di:waypoint x="236" y="157" />
+        <di:waypoint x="253" y="210" />
+>>>>>>> Stashed changes
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_11z8c5u_di" bpmnElement="Flow_11z8c5u">
         <di:waypoint x="248" y="140" />
