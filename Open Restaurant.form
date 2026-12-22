@@ -1,12 +1,4 @@
 {
-  "executionPlatform": "Camunda Cloud",
-  "executionPlatformVersion": "8.8.0",
-  "exporter": {
-    "name": "Camunda Web Modeler",
-    "version": "69d2c1a"
-  },
-  "schemaVersion": 19,
-  "id": "OpenRestaurant",
   "components": [
     {
       "text": "# Administration Display",
@@ -18,13 +10,17 @@
       "id": "Field_0y2m9rf"
     },
     {
-      "text": "What name would you like to give your restaurant?",
-      "type": "text",
+      "label": "Create A New Restaurant",
+      "type": "checkbox",
       "layout": {
         "row": "Row_1qaab21",
         "columns": null
       },
-      "id": "Field_1svqwrr"
+      "id": "Field_0lyokak",
+      "key": "create",
+      "conditional": {
+        "hide": "=restaurantId!=\"\""
+      }
     },
     {
       "label": "Restaurant Name",
@@ -37,8 +33,72 @@
       "key": "restaurantId",
       "validate": {
         "required": true
+      },
+      "conditional": {
+        "hide": "=restaurantId!=\"\""
+      }
+    },
+    {
+      "label": "Action",
+      "values": [
+        {
+          "label": "Open",
+          "value": "open"
+        },
+        {
+          "label": "Close",
+          "value": "close"
+        },
+        {
+          "label": "Delete",
+          "value": "delete"
+        }
+      ],
+      "type": "checklist",
+      "layout": {
+        "row": "Row_1pbk4j7",
+        "columns": 5
+      },
+      "id": "Field_02cr3ot",
+      "key": "restaurantAction",
+      "conditional": {
+        "hide": "=create=true or count(restaurantList) = 0"
+      }
+    },
+    {
+      "label": "Select",
+      "type": "select",
+      "layout": {
+        "row": "Row_05r5s8o",
+        "columns": 16
+      },
+      "id": "Field_09g44r6",
+      "key": "selectedRestaurant",
+      "conditional": {
+        "hide": "=create=true or count(restaurantList) = 0"
+      },
+      "valuesExpression": "=for id in restaurantList return { \"label\": id, \"value\": id }"
+    },
+    {
+      "text": "{\"restaurantId\":\"\", \n  \"restaurantList\":[\"AMOS\", \"Safari\", \"Brian\"]}",
+      "type": "text",
+      "layout": {
+        "row": "Row_0f32wo9",
+        "columns": null
+      },
+      "id": "Field_08hqqum",
+      "conditional": {
+        "hide": "=true"
       }
     }
   ],
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.9.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.51.1"
+  },
+  "schemaVersion": 19,
+  "id": "OpenRestaurant",
   "type": "default"
 }
